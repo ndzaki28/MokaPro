@@ -4,7 +4,7 @@ WORKDIR /app/frontend
 COPY frontend/package*.json ./
 RUN npm ci
 COPY frontend/ ./
-ENV VITE_API_URL=/api
+ENV VITE_API_URL=https://mokapro-production.up.railway.app
 RUN npm run build
 
 # Tahap 2: Jalankan Backend Laravel + Hasil Build Frontend
@@ -32,7 +32,8 @@ RUN composer install --no-dev --optimize-autoloader --no-interaction \
 
 EXPOSE 8080
 
-CMD php artisan config:cache \
+CMD php artisan storage:link || true \
+    && php artisan config:cache \
     && php artisan route:cache \
     && php artisan migrate --force \
     && php artisan db:seed --force \
