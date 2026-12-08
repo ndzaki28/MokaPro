@@ -79,6 +79,7 @@ class ShiftController extends Controller
             $todayCount = Shift::query()
                 ->whereDate('opened_at', today())
                 ->lockForUpdate()
+                ->pluck('id')
                 ->count();
 
             if ($todayCount >= self::MAX_SHIFTS_PER_DAY) {
