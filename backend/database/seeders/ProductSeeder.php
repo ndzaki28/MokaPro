@@ -73,6 +73,7 @@ class ProductSeeder extends Seeder
                 ['code' => $code],
                 [
                     'name' => $product['name'],
+                    'category' => $product['category'],
                     'price' => $product['price'],
                     'category_id' => $category->id,
                     'image_path' => $imagePath,
