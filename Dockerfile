@@ -20,6 +20,9 @@ COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 WORKDIR /var/www/html
 COPY backend/ ./
 
+# Salin aset gambar frontend agar ProductSeeder bisa menemukannya
+COPY frontend/src/assets /var/www/frontend/src/assets
+
 # Salin hasil build React ke dalam Laravel
 COPY --from=frontend-builder /app/frontend/dist /tmp/dist
 RUN cp /tmp/dist/index.html ./resources/views/app.blade.php \
@@ -32,7 +35,8 @@ RUN composer install --no-dev --optimize-autoloader --no-interaction \
 
 EXPOSE 8080
 
-CMD php artisan storage:link || true \
+CMD rm -rf public/storage \
+    && php artisan storage:link \
     && php artisan config:cache \
     && php artisan route:cache \
     && php artisan migrate --force \
