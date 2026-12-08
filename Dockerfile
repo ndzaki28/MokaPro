@@ -8,7 +8,7 @@ ENV VITE_API_URL=/api
 RUN npm run build
 
 # Tahap 2: Jalankan Backend Laravel + Hasil Build Frontend
-FROM php:8.2-cli
+FROM php:8.3-cli
 
 RUN apt-get update && apt-get install -y \
     git unzip libpq-dev libzip-dev libsqlite3-dev \
